@@ -1,0 +1,14 @@
+title: The Morning Bread
+description: From silicon to sculpture, algorithms to atoms.
+url: https://chrisdpa.github.io
+baseurl: /bread
+timezone: Europe/Madrid
+markdown: kramdown
+permalink: /editions/:year/:month/:day/
+exclude: [Gemfile, Gemfile.lock, README.md, site.js, editions, scripts]
+defaults:
+  - scope:
+      path: ''
+      type: posts
+    values:
+      layout: edition

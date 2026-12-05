@@ -1,5 +1,3 @@
 # The Morning Bread
-
-Static editorial site for GitHub Pages. Enable Pages in Settings → Pages → Deploy from a branch → main → / (root).
-
-Publish an edition by adding editions/YYYY-MM-DD.json with date, subtitle and stories (category, title, optional dek, paragraphs array, sources array of {label,url}, optional kind: bin). Add its date to editions/index.json as {"date":"YYYY-MM-DD"}, newest first. The final Bread Bin item must clearly distinguish speculation from verified reporting. No build dependencies.
+Jekyll journal deployed by the existing GitHub Pages Actions workflow. Build with bundle install && bundle exec jekyll build --baseurl /bread.
+Publish one Markdown file per day: _posts/YYYY-MM-DD-morning-bread.md. Front matter: title, date (Madrid offset), optional dek. Use ## headings for articles, direct Markdown reference links beneath each factual article, and a final ## The Bread Bin with explicit speculation/satire label. For dark treatment wrap the final section in <section class="bread-bin" markdown="1"> and close it. Do not edit previous editions without an explicit correction. No manual archive or feed updates required.

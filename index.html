@@ -1,3 +1,12 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="From silicon to sculpture, algorithms to atoms."><title>The Morning Bread</title><link rel="stylesheet" href="style.css"></head>
-<body><main><header><div class="top"><span>INDEPENDENT DAILY INTELLIGENCE</span><a href="#archive">ARCHIVE ↗</a></div><h1>The Morning<br class="mobile"> Bread<span>.</span></h1><p class="strap">From silicon to sculpture, algorithms to atoms.</p></header><div class="edition"><span id="date">THE DAILY EDITION</span><span id="number">EST. 2026 · BARCELONA</span></div><section id="stories" aria-live="polite"><article class="lead"><div class="kicker">FROM THE EDITOR</div><h2>Something is in the oven.</h2><p class="dek">A daily dispatch from the intersection of science, technology, culture and the occasionally spectacular failure of human judgement.</p><p>The first published edition will appear here. No fabricated headlines, no recycled press releases masquerading as insight.</p></article></section><section id="archive"><h2>Previous editions</h2><div id="editions">No editions published yet.</div></section><footer>THE MORNING BREAD <span>Fresh thinking. Questionable metaphors.</span></footer></main><script src="site.js" defer></script></body></html>
+---
+layout: default
+title: The Morning Bread
+---
+{% assign latest = site.posts.first %}
+{% if latest %}
+{% include edition.html edition=latest body=latest.content %}
+<p class="permalink"><a href="{{ latest.url | relative_url }}">Permanent edition link</a></p>
+{% else %}
+<div class="edition-meta"><span>Editorial prospectus</span><span>Barcelona · Est. 2026</span></div>
+<article class="edition"><p class="kicker">From the editor</p><h1>Curiosity is a contact sport.</h1><p class="dek">A journal for people who would rather understand how the world works than attend a webinar about it.</p><figure><img src="{{ '/assets/orbit.svg' | relative_url }}" alt="An elliptical orbit, showing its two foci and semi-major axis"><figcaption>Fig. 01 — An ellipse. The Sun occupies one focus, not the centre.</figcaption></figure><div class="prose"><p>Science, software, mathematics, machines and the art of making things. The first researched daily edition will appear here when published.</p><p><a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/">Reference · NASA, Orbits and Kepler's Laws</a></p></div></article>
+{% endif %}
